@@ -158,7 +158,7 @@ def make_fig2() -> None:
     ax2.plot(ks_b, cross_exact, "s--", color="#d95f02", ms=5.6, lw=1.9,
              label=r"Peak cross-deficit ratio $\sup |\mathrm{Tr}(X_{cc}Y_{cw})|^2 / D(c)$")
     ax2.fill_between(ks_b, cross_exact, budget, color="#d9f0d3", alpha=0.40,
-                     label=r"Certified $7\times$–$16\times$ safety margin")
+                     label=r"Numerical gap ($7.2\times$ at $k=3$, $\geq 16\times$ for $k\geq 4$)")
     ax2.axhline(1.0, color="#555555", ls=":", lw=1.1)
 
     ax2.annotate(r"Asymptote $((k-2)/k)^2 < 1$",
@@ -189,7 +189,7 @@ def make_fig3() -> None:
     J_star = (19.0 * (u_star ** 4) + 22.0 * (u_star ** 2) + 4.0) / ((7.0 * (u_star ** 2) + 6.0 * u_star + 2.0) ** 2)
 
     ax1.plot(us, J3, "-", color="#b2182b", lw=2.2, label=r"$J_{\mathrm{Sym}_0^2(\mathbb{C}^3)}(1, u, u) = \frac{19u^4+22u^2+4}{(7u^2+6u+2)^2}$")
-    ax1.axhline(19.0, color="#2166ac", ls="--", lw=1.4, label=r"Cat state ceiling $J_{\mathrm{cat}}(4,2) = 19$ ($u = -\frac{1}{2}$)")
+    ax1.axhline(19.0, color="#2166ac", ls="--", lw=1.4, label=r"Zero-trace level $J_{\mathrm{cat}}(4,2) = 19$ ($u = -\frac{1}{2}$)")
     ax1.scatter([-0.5], [19.0], color="#2166ac", s=55, zorder=5)
     ax1.scatter([u_star], [J_star], color="#b2182b", s=65, marker="*", zorder=6)
 
@@ -197,8 +197,8 @@ def make_fig3() -> None:
                  xy=(u_star, J_star), xytext=(-0.556, 18.80), fontsize=7.9,
                  bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#b2182b", alpha=0.94),
                  arrowprops=dict(arrowstyle="->", color="#b2182b", lw=0.9))
-    ax1.annotate(r"Traceless cat $u = -\frac{1}{2}$" + "\n" + r"$Q_3(-\frac{1}{2}) = +\frac{1}{8} > 0$",
-                 xy=(-0.5, 19.0), xytext=(-0.493, 18.62), fontsize=7.9,
+    ax1.annotate(r"Zero-trace witness $u = -\frac{1}{2}$" + "\n" + r"$J = 19 = J_{\mathrm{cat}},\; Q_3(-\frac{1}{2}) = \frac{1}{8}$",
+                 xy=(-0.5, 19.0), xytext=(-0.496, 18.62), fontsize=7.7,
                  bbox=dict(boxstyle="round,pad=0.22", fc="white", ec="#2166ac", alpha=0.94),
                  arrowprops=dict(arrowstyle="->", color="#2166ac", lw=0.9))
 
