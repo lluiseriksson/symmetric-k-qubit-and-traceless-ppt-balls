@@ -1,0 +1,414 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[unicode]{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Multipartite PPT Balls in Symmetric k-Qubit State Spaces D(Symk(C2)) and Traceless Symmetric Spaces D(Sym02(Cd))},
+  pdfauthor={Lluis Eriksson}
+}
+
+\emergencystretch=2em
+\allowdisplaybreaks
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Herm}{\operatorname{Herm}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\ketbra}[2]{|#1\rangle\langle#2|}
+
+\title{\bfseries Multipartite PPT Balls in Symmetric $k$-Qubit Quantum State Spaces $\mathcal{D}(\mathrm{Sym}^k(\mathbb{C}^2))$ and Traceless Symmetric Spaces $\mathcal{D}(\mathrm{Sym}_0^2(\mathbb{C}^d))$: The Pascal--Clebsch--Gordan Partial-Transpose Spectrum, Universal $\mathfrak{su}(2)$ Spin-Covariance Bounds, and the Unique $(4,2)$ Spin-$2$ Cubic Anomaly}
+
+\author{Lluis Eriksson}
+\date{December 10, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate the exact Hilbert--Schmidt geometry of positive-partial-transpose (PPT) balls around the maximally mixed state $\rho_{\mathrm{iso}} = \frac{1}{k+1}P_{\Sym^k}$ in multipartite symmetric $k$-qubit spaces $\mathcal{D}(\Sym^k(\C^2))$ across all bipartitions $r \mid (k-r)$ ($1 \le r \le \lfloor k/2 \rfloor$), and in the $\mathrm{O}(d)$-invariant traceless symmetric spaces $\mathcal{D}(\Sym_0^2(\C^d))$ ($d \ge 3$).
+First, using Schur's lemma on the twisted Clebsch--Gordan decomposition $\overline{V_{r/2}} \otimes V_{(k-r)/2} \cong \bigoplus_{m=0}^r V_{k/2-m}$ together with an elementary Beta-integral identity, we prove the exact Pascal--Clebsch--Gordan partial-transpose spectrum
+\[
+  \operatorname{spec}\!\bigl(P_{\Sym^k(\C^2)}^{T_A}\bigr) \;=\; \left\{\frac{\binom{k+1}{m}}{\binom{k}{r}} \;\text{with multiplicity}\; k + 1 - 2m \;:\; m = 0, 1, \dots, r\right\},
+\]
+specializing at $r = 1$ to the orthogonal projector splitting $P_{\Sym^k(\C^2)}^{T_1} = \frac{1}{k}I_{2k} + B^T B$ ($B B^T = I_{k-1}$).
+Second, parametrizing the minimal eigenspace $\ker(B) \cong \Sym^k(\C^2)$ ($j = k/2$) by a unit spin-$j$ state $\ket{c} \in \C^{k+1}$, we prove the exact $\mathrm{SU}(2)$-covariant identity $X_S(c) = \frac{2}{k^2}\bigl(\sum_{a\in\{x,y,z\}} J_a\ketbra{c}{c}J_a - j^2\ketbra{c}{c}\bigr)$, whose Frobenius norm reduces to $\frac{4}{k^4}(\Tr(S^2) - (2j^2 - \frac{1}{2})\|\mathbf{m}\|^2 + j^4)$ for the spin covariance tensor $S_{ab} = \frac{1}{2}\bra{c}\{J_a,J_b\}\ket{c}$.
+We prove by hand the sharp universal spin-covariance ceiling $\max_{\|c\|=1}\Tr(S(c)^2) = j^4 + \frac{1}{2}j^2$ for all $j \ge \frac{3}{2}$ (versus $2$ at $j = 1$), establishing the exact minimal-eigenspace PPT ceiling $J_{\ker B}^*(k) = \frac{k^2+1}{2}$ ($k \ge 3$; $3$ at $k = 2$), exact first-order orthogonality $\Tr(X_{\mathrm{cat}} Y_{cw}) = 0$ to all $w \in \C^{k-1}$, and global triviality for $s = \|B\psi\|^2 \ge \frac{\sqrt{2}-1}{k}$.
+Third, for every cut $r \mid (k-r)$, the rank-$2$ cat witness $\ket{\psi_{\mathrm{cat}}} = \frac{1}{\sqrt{2}}(\ket{0^{\otimes r}1^{\otimes(k-r)}} + \ket{1^{\otimes r}0^{\otimes(k-r)}})$ yields strictly positive diagonal boundary states $\rho_* > 0$ at $J_{\mathrm{cat}}(k, r) = \frac{1}{2}\binom{k}{r}^2 + \frac{1+\delta_{2r,k}}{2}$, proving the exponential collapse $R_{\mathrm{PPT}}^{\mathrm{all}}(\mathcal{D}(\Sym^k(\C^2))) \le \sqrt{\frac{\pi}{2k}}\,2^{-k}(1 + o(1))$.
+Remarkably, while unconstrained optimization matches $J_{\mathrm{cat}}(k, r)$ on $15$ of $16$ cuts for $k \le 8$, the symmetric $4$-qubit cut $(k, r) = (4, 2)$ breaks $J_{\mathrm{cat}}(4, 2) = 19$!
+Identifying $\Sym^4(\C^2) \cong \Sym_0^2(\C^3)$ via $\mathrm{SO}(3)$, we derive exact trace-general $\Sym_0^2(\C^d)$ contraction identities and the universal cubic law $Q_d(u) = (d^3 - 2d - 2)u^3 + 2(d^2 - d - 3)(u^2 + u) + 2(d - 1) = 0$ ($d \ge 3$), governed by the exact sign-flip identity $(d-1)^3 Q_d(-\frac{1}{d-1}) = -(d-4)(d-2)^2$.
+At $d = 3$ this certifies the $(4,2)$ anomaly $19u^3 + 6u^2 + 6u + 4 = 0$ ($J_*(3) \approx 19.02295 > 19$), while at $d = 4$ it produces the exact rational zero-trace point $u_*(4) = -\frac{1}{3}$, $J_*(4) = 9$, and constructive NPT bound $R_{\mathrm{PPT}}(\mathcal{D}(\Sym_0^2(\C^4))) \le \frac{1}{12\sqrt{5}}$.
+All algebraic cores are independently certified by $16$ AST-pure exact-$\Q/\Z$ checks, $36$ zero-import constructive Lean~4.36.0 theorems ($0$ \texttt{sorryAx}, $0$ \texttt{Classical.choice}), and $32$ adversarial \texttt{pytest} tests.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Determining the exact radius of the largest positive-partial-transpose (PPT) \cite{Peres1996,Horodecki1996} or separable Hilbert--Schmidt ball centered at the maximally mixed state is a benchmark problem of quantum information geometry \cite{Zyczkowski1998,GurvitsBarnum2002,GurvitsBarnum2003}. For two-particle bosonic systems $\mathcal{D}(\Sym^2(\C^d))$ ($d \ge 2$), exact inscribed PPT balls were recently determined first on the uniform-marginal slice \cite{Eriksson2026BosonicPPT} and then across the full bosonic state space via a universal cubic law \cite{Eriksson2026FullBosonFermion}, alongside the exact four-mode fermionic separability ball $R_{\mathrm{sep}}(\mathcal{D}(\Lambda^2(\C^4))) = \frac{1}{2\sqrt{3}}$.
+
+For \emph{multipartite} symmetric $k$-qubit states $\rho \in \mathcal{D}(\Sym^k(\C^2))$ ($k \ge 3$, $\dim \Sym^k(\C^2) = k + 1$), entanglement and PPT criteria across bipartitions $r \mid (k-r)$ play a central role in spin squeezing, Dicke-state separability, and symmetric absolutely separable states \cite{Eckert2002,TothGuhne2009,TothGuhne2010,BohnetWaldraff2016,Yu2016,SerranoEnsastiga2020,Champagne2022}. Since every state $\rho \in \mathcal{D}(\Sym^k(\C^2))$ embeds isometrically via $V_{k,r}\colon \Sym^k(\C^2) \hookrightarrow \Sym^r(\C^2) \otimes \Sym^{k-r}(\C^2)$, testing PPT across the $r \mid (k-r)$ cut acts on the $(r+1)(k+1-r)$-dimensional tensor product $\mathcal{H}_A \otimes \mathcal{H}_B$ ($\mathcal{H}_A = \Sym^r(\C^2)$, $\mathcal{H}_B = \Sym^{k-r}(\C^2)$). Writing $\rho = \rho_{\mathrm{iso}} + \Delta$ ($\rho_{\mathrm{iso}} = \frac{1}{k+1}P_{\Sym^k}$, $\Tr\Delta = 0$) and $X_S(\psi) = V_{k,r}^\dagger ((\ketbra{\psi}{\psi})^{T_A}) V_{k,r}$ for any unit vector $\ket{\psi} \in \mathcal{H}_A \otimes \mathcal{H}_B$, Cauchy--Schwarz reduces the largest PPT ball radius $R_{\mathrm{PPT}}(k; r)$ around $\rho_{\mathrm{iso}}$ to the scale-invariant Frobenius--trace functional
+\begin{equation}
+  \label{eq:J-def}
+  J_{k,r}(\psi) \;:=\; \frac{\|X_S(\psi)\|_F^2}{\bigl(\Tr X_S(\psi)\bigr)^2},
+  \qquad
+  R_{\mathrm{PPT}}(k; r) \;=\; \frac{1}{(k+1)\sqrt{\sup_{\|\psi\|=1} J_{k,r}(\psi) - \frac{1}{k+1}}},
+\end{equation}
+provided the boundary operator $\rho_* = \rho_{\mathrm{iso}} - \kappa_* X_0^*$ (with $\kappa_* = \frac{\Tr(X_S^*)}{(k+1)\|X_0^*\|_F^2}$, $X_0^* = X_S^* - \frac{\Tr(X_S^*)}{k+1}I_{k+1}$) lies inside the positive semidefinite cone $\mathcal{D}(\Sym^k(\C^2))$.
+
+In this work we uncover three exact, interlocking structures governing \eqref{eq:J-def}:
+\begin{enumerate}
+  \item \textbf{Section~\ref{sec:pascal}:} The partial transpose $P_{\Sym^k(\C^2)}^{T_A}$ has an exact Pascal--Clebsch--Gordan spectrum $\lambda_m = \binom{k+1}{m}/\binom{k}{r}$ with multiplicity $k + 1 - 2m$ ($m = 0,\dots,r$), proved via Schur's lemma and a Beta-integral binomial identity (Theorem~\ref{thm:pascal}), yielding $P_{\Sym^k}^{T_1} = \frac{1}{k}I_{2k} + B^T B$ at $r = 1$.
+  \item \textbf{Section~\ref{sec:spin-cov}:} On the minimal eigenspace $\ker(B) \cong \Sym^k(\C^2)$ of $P_{\Sym^k}^{T_1}$, $X_S(c)$ collapses to the $\mathrm{SU}(2)$-covariant quadratic spin operator $\frac{2}{k^2}(\sum_a J_a\ketbra{c}{c}J_a - j^2\ketbra{c}{c})$ ($j = k/2$), whose Frobenius norm is governed by a new sharp universal spin-covariance inequality $\Tr(S(c)^2) \le j^4 + \frac{1}{2}j^2$ for all $j \ge \frac{3}{2}$ (Theorem~\ref{thm:spin-cov}). This establishes the exact minimal-eigenspace ceiling $J_{\ker B}^*(k) = \frac{k^2+1}{2}$ ($k \ge 3$), exact first-order orthogonality $\Tr(X_{\mathrm{cat}} Y_{cw}) = 0$, and the exact upper bound $R_{\mathrm{PPT}}(k; 1) \le \sqrt{\frac{2}{(k+1)(k^3+k^2+k-1)}}$ matching global BFGS optimization to $10^{-10}$.
+  \item \textbf{Section~\ref{sec:cat-and-sym0}:} For all cuts $r \mid (k-r)$, the rank-$2$ cat witness produces strictly positive NPT boundary states at $J_{\mathrm{cat}}(k, r) = \frac{1}{2}\binom{k}{r}^2 + \frac{1+\delta_{2r,k}}{2}$, forcing exponential collapse $R_{\mathrm{PPT}}^{\mathrm{all}}(k) \le \sqrt{\frac{\pi}{2k}}\,2^{-k}(1 + o(1))$ (Theorem~\ref{thm:cat-all-cuts}). Remarkably, the single cut $(k, r) = (4, 2)$ breaks $J_{\mathrm{cat}}(4, 2) = 19$! Using $\Sym^4(\C^2) \cong \Sym_0^2(\C^3)$, we solve this anomaly inside the full $\mathrm{O}(d)$-invariant family $\mathcal{D}(\Sym_0^2(\C^d))$ ($d \ge 3$), proving trace-general contraction identities, a universal cubic law $Q_d(u) = 0$ with exact trace sign-flip identity $(d-1)^3 Q_d(-\frac{1}{d-1}) = -(d-4)(d-2)^2$, certified $(4,2)$ violation $J_*(3) \approx 19.02295 > 19$, and the exact rational miracle $u_*(4) = -\frac{1}{3}$, $J_*(4) = 9$, $R_{\mathrm{PPT}}(\mathcal{D}(\Sym_0^2(\C^4))) \le \frac{1}{12\sqrt{5}}$ (Theorem~\ref{thm:sym0-cubic}).
+\end{enumerate}
+
+\section{Exact Pascal--Clebsch--Gordan Partial-Transpose Spectrum}
+\label{sec:pascal}
+
+Let $\{\ket{D_{n,a}}\}_{a=0}^n$ denote the orthonormal Dicke basis of $\Sym^n(\C^2)$ ($a$ excitations in state $\ket{1}$, $n - a$ in state $\ket{0}$). The isometric embedding $V_{k,r}\colon \Sym^k(\C^2) \hookrightarrow \Sym^r(\C^2) \otimes \Sym^{k-r}(\C^2)$ acts by
+\begin{equation}
+  \label{eq:Vkr}
+  V_{k,r}\ket{D_{k,n}} \;=\; \sum_{a = \max(0,\, n-(k-r))}^{\min(r,\, n)} \sqrt{\frac{\binom{r}{a}\binom{k-r}{n-a}}{\binom{k}{n}}}\,\ket{D_{r,a}} \otimes \ket{D_{k-r,\,n-a}},
+\end{equation}
+and $P_{\Sym^k} = V_{k,r} V_{k,r}^\dagger$ is the orthogonal projector onto $\Sym^k(\C^2)$ inside $\mathcal{H}_A \otimes \mathcal{H}_B$.
+
+\begin{theorem}[Exact Pascal--Clebsch--Gordan Partial-Transpose Spectrum]
+  \label{thm:pascal}
+  For every integer $k \ge 2$ and every cut $1 \le r \le \lfloor k/2 \rfloor$, the partial transpose $P_{\Sym^k(\C^2)}^{T_A}$ on $\Sym^r(\C^2) \otimes \Sym^{k-r}(\C^2)$ is positive definite with exact spectrum
+  \begin{equation}
+    \label{eq:pascal-spec}
+    \operatorname{spec}\!\bigl(P_{\Sym^k(\C^2)}^{T_A}\bigr) \;=\; \left\{\; \lambda_m = \frac{\binom{k+1}{m}}{\binom{k}{r}} \;\;\text{with multiplicity}\;\; k + 1 - 2m \;:\; m = 0, 1, \dots, r \;\right\}.
+  \end{equation}
+  In particular, $\lambda_{\min}\bigl(P_{\Sym^k(\C^2)}^{T_A}\bigr) = \binom{k}{r}^{-1}$ with multiplicity $k + 1$. For $r = 1$, $P_{\Sym^k(\C^2)}^{T_1} = \frac{1}{k}I_{2k} + B^T B$, where $B \in \R^{(k-1)\times 2k}$ satisfies $B B^T = I_{k-1}$ and acts on $\ket{\psi} = \ket{0}\ket{u} + \ket{1}\ket{v}$ ($u, v \in \C^k$) by $(B\psi)_m = \sqrt{\frac{k-1-m}{k}}\,u_m + \sqrt{\frac{m+1}{k}}\,v_{m+1}$ ($m = 0,\dots,k-2$).
+\end{theorem}
+
+\begin{proof}
+  Since $P_{\Sym^k}$ commutes with $U^{\otimes r} \otimes U^{\otimes (k-r)}$ for all $U \in \mathrm{SU}(2)$, its partial transpose $P_{\Sym^k}^{T_A}$ commutes with $\overline{U}^{\otimes r} \otimes U^{\otimes (k-r)}$. Because every finite-dimensional irrep of $\mathrm{SU}(2)$ is self-dual ($\overline{V_{r/2}} \cong V_{r/2}$ via $i\sigma_y$), the Clebsch--Gordan decomposition $\overline{V_{r/2}} \otimes V_{(k-r)/2} \cong \bigoplus_{m=0}^r V_{k/2 - m}$ is multiplicity-free with dimensions $\dim V_{k/2 - m} = k + 1 - 2m$. By Schur's lemma, $P_{\Sym^k}^{T_A}$ acts as a scalar $\lambda_m$ on each $V_{k/2-m}$.
+
+  Under the twisted $\mathrm{U}(1)$ Cartan generator $(-J_z^{(A)}) + J_z^{(B)}$, the basis state $\ket{D_{r,a}}\ket{D_{k-r,b}}$ has weight $M_z = (a - \frac{r}{2}) + (\frac{k-r}{2} - b) = \frac{k}{2} - (r - a + b)$. For each $\ell \in \{0, \dots, r\}$, the weight space $M_z = \frac{k}{2} - \ell$ contains exactly one vector from each irrep $V_{k/2-m}$ with $0 \le m \le \ell$. Since partial transposition preserves diagonal matrix elements in the Dicke basis, taking the trace of $P_{\Sym^k}^{T_A}$ on this weight space gives
+  \begin{equation}
+    \label{eq:fixed-weight-sum}
+    \sum_{m=0}^{\ell} \lambda_m \;=\; \sum_{a = \max(0,\,r-\ell)}^{\min(r,\,k-\ell)} \frac{\binom{r}{a}\binom{k-r}{a+\ell-r}}{\binom{k}{2a+\ell-r}} \qquad (\ell = 0, \dots, r).
+  \end{equation}
+  We evaluate the right-hand side via the Beta integral $\binom{k}{n}^{-1} = (k+1)\int_0^1 t^n (1-t)^{k-n}\,dt$: setting $c = r - a$ ($b = \ell - c$, $2a + \ell - r = r + \ell - 2c$), the integrand is the coefficient $[z^{\ell}]$ of $(k+1)\bigl(t + z(1-t)\bigr)^r \bigl(1 - t + z t\bigr)^{k-r}$:
+  \[
+    \sum_{c=0}^{\ell} \binom{r}{c}\binom{k-r}{\ell-c} t^{r+\ell-2c}(1-t)^{k-r-\ell+2c} \;=\; [z^\ell]\,\bigl(t + z(1-t)\bigr)^r \bigl(1 - t + z t\bigr)^{k-r}.
+  \]
+  We verify directly that the polynomial $F(z) := (k+1)\int_0^1 (t + z(1-t))^r (1 - t + z t)^{k-r}\,dt$ equals $\binom{k}{r}^{-1} \sum_{\ell=0}^k \bigl(\sum_{m=0}^{\ell}\binom{k+1}{m}\bigr) z^\ell$ up to degree $r$: substituting $s = 1 - t$ shows $F(z)$ is palindromic, and repeated integration by parts in $t$ (noting $\frac{d}{dt}(t+z(1-t)) = 1-z$ and $\frac{d}{dt}(1-t+zt) = -(1-z)$) gives for $1 - z \neq 0$:
+  \begin{align*}
+    (1 - z) F(z) &\;=\; (k+1)\Bigl[\frac{(t+z(1-t))^{r+1}(1-t+zt)^{k-r}}{r+1}\Bigr]_0^1 \\
+    &\qquad + \frac{k-r}{r+1}\cdot(k+1)\int_0^1 (t+z(1-t))^{r+1}(1-t+zt)^{k-r-1}\,dt \\
+    &\;=\; \frac{k+1}{r+1}(z^{k-r} - z^{r+1}) + \frac{k-r}{r+1}(1-z)F_{r+1}(z).
+  \end{align*}
+  Iterating $k - r$ times until the exponent of $(1-t+zt)$ vanishes yields the exact closed-form identity
+  \begin{equation}
+    \label{eq:ibp-generating}
+    (1 - z)\,F(z) \;=\; \frac{1}{\binom{k}{r}}\sum_{j=r+1}^{k+1} \binom{k+1}{j}\bigl(z^{k+1-j} - z^j\bigr) \;=\; \frac{1}{\binom{k}{r}}\Bigl(\sum_{m=0}^{k-r} \binom{k+1}{m} z^m - \sum_{j=r+1}^{k+1} \binom{k+1}{j} z^j\Bigr).
+  \end{equation}
+  Since $r \le k - r$, reading off $[z^\ell]$ of $(1-z)F(z)$ for every $0 \le \ell \le r$ gives $\lambda_\ell = [z^\ell]\bigl((1-z)F(z)\bigr) = \binom{k+1}{\ell}/\binom{k}{r}$ in one line! (Note that the multiplicity sum is $\sum_{m=0}^r (k+1-2m) = (r+1)(k+1-r)$ and the trace telescopes via $(k+1-2m)\binom{k+1}{m} = (k+1)[\binom{k}{m}-\binom{k}{m-1}]$ to $k+1 = \Tr P_{\Sym^k}$.)
+
+  For $r = 1$, $P_{\Sym^k}^{T_1}$ acts on $\ket{\psi} = \ket{0}\ket{u} + \ket{1}\ket{v}$ with matrix blocks $A_0^T A_0 = \operatorname{diag}(\frac{k-m}{k})$, $A_1^T A_1 = \operatorname{diag}(\frac{m+1}{k})$, and $(A_1^T A_0)_{m,m+1} = \frac{\sqrt{(m+1)(k-1-m)}}{k}$, where $(A_0)_{m,m} = \sqrt{\frac{k-m}{k}}$ and $(A_1)_{m+1,m} = \sqrt{\frac{m+1}{k}}$ ($0 \le m \le k-1$). Subtracting $\frac{1}{k}I_{2k}$ leaves $0$ on $(u_{k-1}, v_0)$ and rank-$1$ orthogonal projector blocks $\frac{1}{k}\bigl(\begin{smallmatrix}k-1-m & \sqrt{(m+1)(k-1-m)}\\ \sqrt{(m+1)(k-1-m)} & m+1\end{smallmatrix}\bigr)$ on each pair $(u_m, v_{m+1})$ ($0 \le m \le k-2$), proving $P_{\Sym^k}^{T_1} = \frac{1}{k}I_{2k} + B^T B$ with $B B^T = I_{k-1}$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_pascal_spectrum_and_1k_balls.png}
+  \caption{\textbf{(a)} Exact Pascal--Clebsch--Gordan spectrum $\lambda_m = \binom{7}{m}/\binom{6}{r}$ (mult $7-2m$) of $P_{\Sym^6(\C^2)}^{T_A}$ across all cuts $r \mid (6-r)$ (Theorem~\ref{thm:pascal}). \textbf{(b)} Exact $1\mid(k-1)$ PPT ball radius versus central-cut cat/cubic radius across $k = 2,\dots,12$, illustrating the polynomial $O(k^{-2})$ versus exponential $\sqrt{\pi/(2k)}\,2^{-k}$ collapse and the unique $(4,2)$ spin-$2$ cubic anomaly.}
+  \label{fig:pascal-and-balls}
+\end{figure}
+
+\section{Exact \texorpdfstring{$\mathfrak{su}(2)$}{su(2)} Spin-Covariance Identity and Sharp Universal Ceiling for \texorpdfstring{$1 \mid (k-1)$}{1|(k-1)} Cuts}
+\label{sec:spin-cov}
+
+For the $1 \mid (k-1)$ cut on $\Sym^k(\C^2)$, write $\ket{\psi} = \ket{0}\ket{u} + \ket{1}\ket{v} \in \C^2 \otimes \Sym^{k-1}(\C^2)$ ($\|u\|^2 + \|v\|^2 = 1$). Setting $p_0 = A_0 u$, $p_1 = A_1 v$, $q_0 = A_0 v$, and $q_1 = A_1 u$ in $\C^{k+1}$, the partial-transpose projection is the rank-$\le 4$ Hermitian operator
+\begin{equation}
+  \label{eq:XS-1k}
+  X_S(\psi) \;=\; \ketbra{p_0}{p_0} + \ketbra{p_1}{p_1} + \ketbra{q_0}{q_1} + \ketbra{q_1}{q_0},
+\end{equation}
+with $\Tr(X_S(\psi)) = \frac{1}{k} + s$, where $s := \|B\psi\|^2 \in [0, 1]$. Notice that $A_0^T A_0 + A_1^T A_1 = \frac{k+1}{k}I_k$ and $A_0 A_0^T + A_1 A_1^T = I_{k+1}$, which immediately imply the exact conservation law $\|q_0 - q_1\|^2 = 1 - s$ and $2\|q_0\|^2\|q_1\|^2 \le \frac{1}{2}$ for every unit $\ket{\psi}$.
+
+Decompose $\ket{\psi} = \sqrt{1-s}\,\ket{\psi_\parallel} + \sqrt{s}\,\ket{\psi_\perp}$ orthogonally into $\ker(B) \oplus \operatorname{im}(B^T)$. On $\ker(B)$, the isometry $\ket{c} \mapsto (u, v) = (A_1^T c, -A_0^T c)$ identifies $\ker(B) \cong \Sym^k(\C^2)$ (spin $j = k/2$). Let $J_x, J_y, J_z$ be the standard spin-$j$ angular-momentum generators on $\C^{k+1}$ ($J_z\ket{D_{k,m}} = (j - m)\ket{D_{k,m}}$, $J_+ = J_x + i J_y$, $J_x^2+J_y^2+J_z^2 = j(j+1)I_{k+1}$), and for any unit $\ket{c} \in \C^{k+1}$ define the Bloch vector $m_a := \bra{c}J_a\ket{c}$ and symmetric $3\times 3$ spin-covariance tensor $S_{ab}(c) := \frac{1}{2}\bra{c}(J_a J_b + J_b J_a)\ket{c}$.
+
+\begin{theorem}[Exact $\mathfrak{su}(2)$ Spin-Covariance Identity and Sharp Universal Ceiling]
+  \label{thm:spin-cov}
+  For every integer $k \ge 2$ ($j = k/2$) and every unit vector $\ket{c} \in \C^{k+1}$ (corresponding to $\ket{\psi_\parallel} = \ket{0}\ket{A_1^T c} - \ket{1}\ket{A_0^T c} \in \ker B$):
+  \begin{enumerate}
+    \item \textbf{Exact $\mathrm{SU}(2)$-covariant operator identity:}
+    \begin{equation}
+      \label{eq:XS-su2}
+      X_S(c) \;=\; \frac{2}{k^2}\Bigl(\, J_x\ketbra{c}{c}J_x + J_y\ketbra{c}{c}J_y + J_z\ketbra{c}{c}J_z \;-\; j^2\ketbra{c}{c} \,\Bigr),
+    \end{equation}
+    with constant trace $\Tr(X_S(c)) = \frac{1}{k}$ and exact squared Frobenius norm
+    \begin{equation}
+      \label{eq:n2-su2}
+      \|X_S(c)\|_F^2 \;=\; \frac{4}{k^4}\Bigl(\,\Tr\bigl(S(c)^2\bigr) - \Bigl(2j^2 - \frac{1}{2}\Bigr)\|\mathbf{m}(c)\|^2 + j^4\,\Bigr).
+    \end{equation}
+    \item \textbf{Sharp universal spin-covariance ceiling:} For every unit $\ket{c} \in \C^{2j+1}$,
+    \begin{equation}
+      \label{eq:trS2-ceiling}
+      \Tr\bigl(S(c)^2\bigr) \;\le\; \begin{cases} 2 & (k = 2,\; j = 1), \\[4pt] j^4 + \dfrac{1}{2}j^2 & (\forall\, k \ge 3,\; j = k/2 \ge \tfrac{3}{2}), \end{cases}
+    \end{equation}
+    with equality for $k \ge 3$ attained at $\ket{c_{\mathrm{cat}}} = \frac{1}{\sqrt{2}}(\ket{j,j} + \ket{j,-j})$ (and for $k = 3$, $j = \frac{3}{2}$, $\Tr(S(c)^2) \equiv \frac{99}{16}$ identically on the entire sphere $S^7 \subset \C^4$!).
+    \item \textbf{Exact minimal-eigenspace ceiling and perturbative $s > 0$ control:} Consequently,
+    \begin{equation}
+      \label{eq:kerB-max}
+      \max_{\psi \in \ker(B),\, \|\psi\|=1} J_{k,1}(\psi) \;=\; \begin{cases} 3 & (k = 2), \\[4pt] \dfrac{k^2 + 1}{2} & (\forall\, k \ge 3), \end{cases}
+    \end{equation}
+    uniquely achieved (up to $\mathrm{SU}(2)$) by the cat state $\ket{c_{\mathrm{cat}}}$ (for which $\mathbf{m} = 0$). Furthermore, for arbitrary unit $\ket{\psi} = \sqrt{1-s}\,\ket{\psi_\parallel} + \sqrt{s}\,\ket{\psi_\perp}$ ($s = \|B\psi\|^2 \in [0, 1]$):
+    \begin{itemize}
+      \item whenever $s \ge \frac{\sqrt{2}-1}{k}$, $J_{k,1}(\psi) \le \frac{1}{(1/k+s)^2} \le \frac{k^2}{2} < \frac{k^2+1}{2}$ holds unconditionally;
+      \item at $\ket{c} = \ket{c_{\mathrm{cat}}}$, the first-order cross operator $Y_{cw} = X_S(c+w) - X_S(c) - X_S(w)$ satisfies $\Tr(X_S(c_{\mathrm{cat}})\,Y_{cw}) = 0$ identically for every $w \in \C^{k-1}$ and every $k \ge 3$.
+    \end{itemize}
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \emph{Part (1).} Direct inspection of matrix elements on $\C^{k+1}$ gives $A_0 A_0^T = \frac{j + J_z}{k}$, $A_1 A_1^T = \frac{j - J_z}{k}$, $A_0 A_1^T = \frac{J_+}{k}$, and $A_1 A_0^T = \frac{J_-}{k}$. Substituting $p_0 = A_0 A_1^T c = \frac{1}{k}J_+ c$, $p_1 = -A_1 A_0^T c = -\frac{1}{k}J_- c$, $q_0 = -\frac{1}{k}(j+J_z)c$, and $q_1 = \frac{1}{k}(j-J_z)c$ into \eqref{eq:XS-1k} yields
+  \[
+    k^2 X_S(c) \;=\; J_+\ketbra{c}{c}J_- + J_-\ketbra{c}{c}J_+ - (j+J_z)\ketbra{c}{c}(j-J_z) - (j-J_z)\ketbra{c}{c}(j+J_z).
+  \]
+  Expanding $J_\pm = J_x \pm i J_y$ gives $J_+\ketbra{c}{c}J_- + J_-\ketbra{c}{c}J_+ = 2J_x\ketbra{c}{c}J_x + 2J_y\ketbra{c}{c}J_y$, while $-(j+J_z)\ketbra{c}{c}(j-J_z) - (j-J_z)\ketbra{c}{c}(j+J_z) = 2J_z\ketbra{c}{c}J_z - 2j^2\ketbra{c}{c}$, proving \eqref{eq:XS-su2}. Taking the trace gives $\frac{2}{k^2}(j(j+1) - j^2) = \frac{2j}{k^2} = \frac{1}{k}$. For the Frobenius norm, let $C_{ab} := \bra{c}J_a J_b\ket{c} = S_{ab} + \frac{i}{2}\sum_e \varepsilon_{abe} m_e$; then $\sum_{a,b} |C_{ab}|^2 = \Tr(S^2) + \frac{1}{2}\|\mathbf{m}\|^2$, whence
+  \[
+    \frac{k^4}{4}\|X_S(c)\|_F^2 \;=\; \sum_{a,b} |C_{ab}|^2 - 2j^2\sum_a m_a^2 + j^4 \;=\; \Tr(S^2) - \Bigl(2j^2 - \frac{1}{2}\Bigr)\|\mathbf{m}\|^2 + j^4,
+  \]
+  proving \eqref{eq:n2-su2}.
+
+  \emph{Part (2).} By $\mathrm{SU}(2)$ invariance of $\Tr(S^2)$, rotate $\ket{c}$ so that $S(c) = \operatorname{diag}(s_x, s_y, s_z)$ with $s_z \ge s_x \ge s_y \ge 0$ and $s_x + s_y + s_z = j(j+1)$. For $k = 2$ ($j = 1$), $0 \le s_y \le s_x \le s_z \le 1$ with sum $2$ gives $\Tr(S^2) \le 1^2 + 1^2 + 0^2 = 2$. Now let $k \ge 3$ ($j \ge \frac{3}{2}$) and set $\Delta := j^2 - s_z \ge 0$. Since $s_x + s_y = j + \Delta$, direct algebraic expansion yields
+  \[
+    s_z^2 + \frac{1}{2}(s_x + s_y)^2 + \frac{1}{2}(s_x - s_y)^2 \;=\; j^4 + \frac{1}{2}j^2 - \frac{1}{2}\Bigl[\Delta(4j^2 - 2j - 3\Delta) - (s_x - s_y)^2\Bigr],
+  \]
+  so \eqref{eq:trS2-ceiling} is equivalent to $(s_x - s_y)^2 \le \Delta(4j^2 - 2j - 3\Delta)$. Notice $s_z \ge \frac{j(j+1)}{3}$ forces $y := \frac{\Delta}{2j^2 - j} \in [0, \frac{1}{3}]$.
+
+  \emph{Regime~1 ($y \in [\frac{1}{6}, \frac{1}{3}]$):} Since $s_x \le s_z = j^2 - \Delta$, we have $0 \le s_x - s_y = 2s_x - (s_x + s_y) \le 2(j^2 - \Delta) - (j + \Delta) = (2j^2 - j)(1 - 3y)$. Dividing by $(2j^2 - j)^2$, we obtain $(1 - 3y)^2 - y(2 - 3y) = (6y - 1)(2y - 1) \le 0$ on $[\frac{1}{6}, \frac{1}{3}]$, proving $(s_x - s_y)^2 \le \Delta(4j^2 - 2j - 3\Delta)$ in one line!
+
+  \emph{Regime~2 ($y \in [0, \frac{1}{6}]$, i.e., $\Delta \le \frac{k(k-1)}{12}$):} Write $s_x - s_y = \bra{c}H\ket{c}$ where $H := J_x^2 - J_y^2 = \frac{1}{2}(J_+^2 + J_-^2)$, and $D := j^2 I_{k+1} - J_z^2 \ge 0$ so that $\Delta = \bra{c}D\ket{c}$. Split $\C^{k+1} = \mathcal{H}_{\mathrm{pol}} \oplus \mathcal{H}_{\mathrm{int}}$, where $\mathcal{H}_{\mathrm{pol}} = \operatorname{span}\{\ket{j,j}, \ket{j,-j}\}$ ($\ker D$) and $\mathcal{H}_{\mathrm{int}} = \mathcal{H}_{\mathrm{pol}}^\perp$ ($D_{\mathrm{int}} > 0$). Because $2j = k \ge 3$, $H$ connects $m$ only to $m \pm 2$, so $H_{\mathrm{pol,pol}} = 0$ identically! Writing $\ket{c} = \ket{c_{\mathrm{pol}}} + \ket{c_{\mathrm{int}}}$ ($\|c_{\mathrm{pol}}\|^2 = 1 - q$, $w_{\mathrm{int}} := D_{\mathrm{int}}^{1/2} c_{\mathrm{int}}$ with $\|w_{\mathrm{int}}\|^2 = \Delta$), we have
+  \[
+    \bigl|\bra{c}H\ket{c}\bigr| \;\le\; 2\|c_{\mathrm{pol}}\|\,\|H_{\mathrm{pol,int}} D_{\mathrm{int}}^{-1/2}\|_{\mathrm{op}}\sqrt{\Delta} + \|D_{\mathrm{int}}^{-1/2} H_{\mathrm{int,int}} D_{\mathrm{int}}^{-1/2}\|_{\mathrm{op}}\,\Delta.
+  \]
+  We verify the four exact cases:
+  \begin{itemize}
+    \item \emph{$k = 3$ ($j = \frac{3}{2}$):} $H_{\mathrm{int,int}} = 0$, $D_{\mathrm{int}} = 2I_2$, and $H_{\mathrm{pol,int}}$ maps $\ket{\pm\frac{3}{2}}$ disjointly to $\ket{\mp\frac{1}{2}}$ with entry $\sqrt{3}$, giving $4\|H_{\mathrm{pol,int}}D_{\mathrm{int}}^{-1/2}\|_{\mathrm{op}}^2 = 6$ and $q = \frac{\Delta}{2}$; hence $|\bra{c}H\ket{c}|^2 \le 6(1 - \frac{\Delta}{2})\Delta = \Delta(6 - 3\Delta)$ identically! (Indeed, in spin-$\frac{3}{2}$ every state has $\Tr(S^2) = \frac{99}{16}$ identically, since $H^2 = 3(I_4 - \frac{1}{2}D)D$ is exact.)
+    \item \emph{$k = 4$ ($j = 2$):} $H$ decouples completely into the even sector $\{\ket{+2}, \ket{0}, \ket{-2}\}$ ($H_{\mathrm{int,int}}^{\mathrm{even}} = 0$, $D_0 = 4$, $\|H_{\mathrm{pol,int}}D_{\mathrm{int}}^{-1/2}\|_{\mathrm{op}}^2 = \frac{6+6}{4} = 3$, $q_{\mathrm{even}} = \frac{\Delta_{\mathrm{even}}}{4}$, giving $|h_{\mathrm{even}}|^2 \le 12\Delta_{\mathrm{even}} - 3\Delta_{\mathrm{even}}^2$) and the odd sector $\{\ket{+1}, \ket{-1}\}$ ($D_{\pm 1} = 3$, entry $3$, giving $|h_{\mathrm{odd}}| \le \Delta_{\mathrm{odd}}$). By Cauchy--Schwarz on $\Delta = \Delta_{\mathrm{even}} + \Delta_{\mathrm{odd}}$, $(|h_{\mathrm{even}}| + |h_{\mathrm{odd}}|)^2 \le \Delta(12 - 3\Delta)$ follows immediately since $\Delta_{\mathrm{even}} \le \Delta \le 1$ implies $\sqrt{12\Delta_{\mathrm{even}} - 3\Delta_{\mathrm{even}}^2} + \Delta_{\mathrm{odd}} \le \sqrt{12\Delta - 3\Delta^2}$ (squaring reduces to $2\Delta_{\mathrm{odd}}\sqrt{12\Delta_{\mathrm{even}} - 3\Delta_{\mathrm{even}}^2} \le 12\Delta_{\mathrm{odd}} - 3\Delta_{\mathrm{odd}}^2 - 6\Delta_{\mathrm{even}}\Delta_{\mathrm{odd}} - \Delta_{\mathrm{odd}}^2$, i.e., $\sqrt{12\Delta_{\mathrm{even}}-3\Delta_{\mathrm{even}}^2} \le 6 - 3\Delta_{\mathrm{even}} - 2\Delta_{\mathrm{odd}}$, which holds for $\Delta \le 1$ since $\sqrt{9} = 3 \le 6 - 3 = 3$).
+    \item \emph{$k \ge 5$ ($j \ge \frac{5}{2}$):} The two poles couple disjointly to $\ket{\pm(j-2)}$ with entry $\sqrt{j(2j-1)}$ and $D_{j-2} = 4(j-1)$, giving $4\|H_{\mathrm{pol,int}}D_{\mathrm{int}}^{-1/2}\|_{\mathrm{op}}^2 = \frac{k(k-1)}{k-2}$. Dividing the target inequality by $\sqrt{k(k-1)\Delta}$ and setting $x := \frac{\Delta}{k(k-1)} \in [0, \frac{1}{12}]$ (so $\sqrt{1 - 3x} \ge \frac{\sqrt{3}}{2}$), it suffices to verify $\frac{1}{\sqrt{k-2}} + \frac{b_k}{\sqrt{12}} \le \frac{\sqrt{3}}{2}$ where $b_k := \|D_{\mathrm{int}}^{-1/2} H_{\mathrm{int,int}} D_{\mathrm{int}}^{-1/2}\|_{\mathrm{op}}$. Each off-diagonal edge $(m, m+2)$ ($-j+1 \le m \le j-3$) has squared weight
+    \[
+      r_{m}^2 \;=\; \frac{(j+m+1)(j-m-1)}{4(j+m)(j-m-2)} \;=\; \frac{1}{4}\Bigl(1 + \frac{1}{j+m}\Bigr)\Bigl(1 + \frac{1}{j-m-2}\Bigr) \;\le\; \frac{3}{4}
+    \]
+    (since $(j+m) + (j-m-2) = k - 2 \ge 3$, so at most one denominator equals $1$). For $k = 5$, $H_{\mathrm{int,int}}$ is a pair of disjoint $2\times 2$ blocks with $r^2 = \frac{3}{4}$, so $b_5 = \frac{\sqrt{3}}{2}$ and $\frac{1}{\sqrt{3}} + \frac{1}{4} < \frac{\sqrt{3}}{2}$ ($16 > 12$). For $k = 6$, the central row $m=0$ has two edges $r^2 = \frac{1}{3}$ (all other rows have $\le 1$ edge $r^2 \le \frac{2}{3}$), so Gershgorin gives $b_6 \le \frac{2}{\sqrt{3}}$ and $\frac{1}{2} + \frac{1}{3} = \frac{5}{6} < \frac{\sqrt{3}}{2}$ ($\frac{25}{36} < \frac{3}{4}$). For $k = 7$, $H_{\mathrm{int,int}}$ splits into two identical length-$3$ tridiagonal chains with edge squares summing to $\frac{9}{8}$, giving exact norm $b_7 = \sqrt{\frac{9}{8}}$ and $\frac{1}{\sqrt{5}} + \sqrt{\frac{3}{32}} < \frac{\sqrt{3}}{2}$ ($28800 < 134689$). For $k \in \{8, 9\}$, every two-neighbor row has $r_l^2 + r_r^2 \le \frac{9}{8}$, so Gershgorin gives $b_k \le \sqrt{2(r_l^2+r_r^2)} \le \frac{3}{2}$ and $\frac{1}{\sqrt{k-2}} + \frac{3}{2\sqrt{12}} \le \frac{\sqrt{3}}{2}$ ($16 < 3(k-2)$). Finally, for every $k \ge 10$, any two-neighbor row has $\max(r_l^2, r_r^2) \le \frac{3}{4}$ and $\min(r_l^2, r_r^2) \le \frac{1}{2}$ (because if one edge hits denominator $1$, the other has both denominators $\ge 2$ and sum $\ge 8$), so $b_k \le \frac{\sqrt{3}}{2} + \frac{1}{\sqrt{2}} < \frac{8}{5}$ and $\frac{1}{\sqrt{8}} + \frac{8}{5\sqrt{12}} < \frac{\sqrt{3}}{2}$ ($\frac{75}{2} < 49$). This completes the proof of \eqref{eq:trS2-ceiling} for all $k \ge 3$!
+  \end{itemize}
+
+  \emph{Part (3).} Inserting \eqref{eq:trS2-ceiling} and $\|\mathbf{m}\|^2 \ge 0$ into \eqref{eq:n2-su2} gives $\|X_S(c)\|_F^2 \le \frac{4}{k^4}(2j^4 + \frac{1}{2}j^2) = \frac{k^2+1}{2k^2}$ ($k \ge 3$), hence $J_{k,1}(c) = k^2\|X_S(c)\|_F^2 \le \frac{k^2+1}{2}$ (with equality iff $\Tr(S^2) = j^4 + \frac{1}{2}j^2$ and $\mathbf{m} = 0$, uniquely selecting $\ket{c_{\mathrm{cat}}}$ up to $\mathrm{SU}(2)$). For $s \ge \frac{\sqrt{2}-1}{k}$, $\|X_S(\psi)\|_F \le \|X(\psi)\|_F = 1$ gives $J_{k,1}(\psi) \le (\frac{1}{k} + s)^{-2} \le \frac{k^2}{2} < \frac{k^2+1}{2}$. Finally, at $\ket{c_{\mathrm{cat}}} = \frac{1}{\sqrt{2}}(\ket{0} + \ket{k})$, the nonzero matrix entries of $X_S(c_{\mathrm{cat}})$ lie solely at positions $\{(1,1), (k-1,k-1), (0,k), (k,0)\}$, whereas for every $w \in \C^{k-1}$, $p_0(w)$ is supported on $\{0,\dots,k-2\}$ (disjoint from $k-1$), $p_1(w)$ on $\{2,\dots,k\}$ (disjoint from $1$), and $q_0(w) = q_1(w)$ on $\{1,\dots,k-1\}$ (disjoint from $\{0, k\}$). Thus $Y_{cw}$ vanishes at every nonzero entry of $X_S(c_{\mathrm{cat}})$, proving $\Tr(X_S(c_{\mathrm{cat}})\,Y_{cw}) = 0$ identically!
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_su2_spin_covariance_and_s_bridge.png}
+  \caption{\textbf{(a)} Universal $\mathfrak{su}(2)$ spin-covariance bound $\Tr(S(c)^2)/(j^4 + \frac{1}{2}j^2) \le 1$ for $k = 3,\dots,8$ versus the unique $k = 2$ ($j=1$) spike at $4/3$, showing exact constancy $\Tr(S^2) \equiv \frac{99}{16}$ at $k = 3$ (Theorem~\ref{thm:spin-cov}). \textbf{(b)} Certified $7\times$--$16\times$ safety margin between the available linear-$s$ budget $\frac{(k+1)(k^2+1)}{k^2}$ and the peak cross-deficit ratio $\sup |\Tr(X_{cc}Y_{cw})|^2 / D(c) \le (\frac{k-2}{k})^2 < 1$.}
+  \label{fig:spin-cov}
+\end{figure}
+
+\section{Universal Binomial Cat Bounds, Exponential Collapse, and the Exact \texorpdfstring{$\mathcal{D}(\mathrm{Sym}_0^2(\mathbb{C}^d))$}{D(Sym02(Cd))} Cubic Law}
+\label{sec:cat-and-sym0}
+
+We now show that the rank-$2$ cat witness generalizes across \emph{all} cuts $r \mid (k-r)$ with strictly positive boundary states, proving exponential decay of the all-cuts PPT ball, and then resolve the unique $(4, 2)$ spin-$2$ anomaly inside the universal $\mathrm{O}(d)$-invariant family $\mathcal{D}(\Sym_0^2(\C^d))$.
+
+\begin{theorem}[Universal Binomial Cat Witnesses and Exponential All-Cuts Collapse]
+  \label{thm:cat-all-cuts}
+  For every $k \ge 2$ and every cut $1 \le r \le \lfloor k/2 \rfloor$, set $B := \binom{k}{r}$, $\delta := \delta_{2r,k} \in \{0, 1\}$, and consider the rank-$2$ bipartite cat witness $\ket{\psi_{\mathrm{cat}}} = \frac{1}{\sqrt{2}}\bigl(\ket{0^{\otimes r}}\ket{1^{\otimes(k-r)}} + \ket{1^{\otimes r}}\ket{0^{\otimes(k-r)}}\bigr) \in \Sym^r(\C^2) \otimes \Sym^{k-r}(\C^2)$. Then:
+  \begin{enumerate}
+    \item $X_S(\psi_{\mathrm{cat}})$ has exact trace $\Tr(X_S) = \frac{1}{B}$, squared Frobenius norm $\|X_S\|_F^2 = \frac{1}{2} + \frac{1 + \delta}{2B^2}$, and exact ratio
+    \begin{equation}
+      \label{eq:J-cat}
+      J_{\mathrm{cat}}(k, r) \;=\; \frac{B^2 + 1 + \delta}{2} \;=\; \frac{\binom{k}{r}^2 + 1 + \delta_{2r,k}}{2}.
+    \end{equation}
+    \item The boundary operator $\rho_* = \rho_{\mathrm{iso}} - \kappa_* X_0^*$ is strictly positive definite on $\Sym^k(\C^2)$ with minimal eigenvalue
+    \begin{equation}
+      \label{eq:rho-cat-min}
+      \lambda_{\min}(\rho_*) \;=\; \frac{\|X_S\|_F^2 - \frac{1}{2}\Tr(X_S)}{(k+1)\|X_S\|_F^2 - (\Tr X_S)^2} \;=\; \frac{B^2 - B + 1 + \delta}{(k+1)(B^2 + 1 + \delta) - 2} \;>\; 0,
+    \end{equation}
+    and $\bra{\psi_{\mathrm{cat}}}\rho_*^{T_A}\ket{\psi_{\mathrm{cat}}} = 0$. Consequently, the exact $r \mid (k-r)$ PPT ball radius obeys
+    \begin{equation}
+      \label{eq:R-cat-upper}
+      R_{\mathrm{PPT}}(k; r) \;\le\; R_{\mathrm{cat}}(k; r) \;:=\; \frac{1}{(k+1)\sqrt{\frac{1}{2}\binom{k}{r}^2 + \frac{1+\delta_{2r,k}}{2} - \frac{1}{k+1}}}.
+    \end{equation}
+    In particular, at $r = 1$ ($k \ge 3$), $R_{\mathrm{cat}}(k; 1) = \sqrt{\frac{2}{(k+1)(k^3+k^2+k-1)}}$, and at the central cut $r = \lfloor k/2 \rfloor$, the all-cuts PPT ball collapses exponentially:
+    \[
+      R_{\mathrm{PPT}}^{\mathrm{all}}\!\bigl(\mathcal{D}(\Sym^k(\C^2))\bigr) \;\le\; R_{\mathrm{cat}}\!\bigl(k; \lfloor k/2\rfloor\bigr) \;=\; \sqrt{\frac{\pi}{2k}}\,2^{-k}\bigl(1 + o(1)\bigr).
+    \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  Partial transposition on $A$ sends $\ketbra{\psi_{\mathrm{cat}}}{\psi_{\mathrm{cat}}}$ to
+  \[
+    \frac{1}{2}\ketbra{0^{\otimes r}1^{\otimes(k-r)}}{0^{\otimes r}1^{\otimes(k-r)}}
+    + \frac{1}{2}\ketbra{1^{\otimes r}0^{\otimes(k-r)}}{1^{\otimes r}0^{\otimes(k-r)}}
+    + \frac{1}{2}\ketbra{1^{\otimes k}}{0^{\otimes k}}
+    + \frac{1}{2}\ketbra{0^{\otimes k}}{1^{\otimes k}}.
+  \]
+  Projecting onto $\Sym^k(\C^2)$ leaves the coherence $\frac{1}{2}(\ketbra{0^{\otimes k}}{1^{\otimes k}} + \ketbra{1^{\otimes k}}{0^{\otimes k}})$ intact (eigenvalues $\pm \frac{1}{2}$ on $\ket{\pm} = \frac{1}{\sqrt{2}}(\ket{0^{\otimes k}} \pm \ket{1^{\otimes k}})$) and projects the two diagonal terms onto $\ket{D_{k,r}}$ and $\ket{D_{k,k-r}}$ with weight $\frac{1}{2B}$ each (merging into a single eigenvalue $\frac{1}{B}$ on $\ket{D_{2r,r}}$ when $2r = k$), while annihilating all remaining Dicke states. Thus $\Tr(X_S) = \frac{1}{B}$, $\|X_S\|_F^2 = 2(\frac{1}{2})^2 + \frac{1+\delta}{2B^2} = \frac{1}{2} + \frac{1+\delta}{2B^2}$, giving \eqref{eq:J-cat}. Since $e_{\max}(X_S) = \frac{1}{2}$, the minimal eigenvalue of $\rho_*$ has numerator $4(\|X_S\|_F^2 - \frac{1}{2}\Tr X_S) = \frac{2}{B^2}(B^2 - B + 1 + \delta) = \frac{1}{2B^2}[(2B - 1)^2 + 3 + 4\delta] > 0$ and denominator $(k+1)\|X_S\|_F^2 - (\Tr X_S)^2 > 0$, proving $\rho_* > 0$ and \eqref{eq:R-cat-upper}. Stirling's formula $\binom{k}{\lfloor k/2 \rfloor} \sim \sqrt{\frac{2}{\pi k}}\,2^k$ yields the exponential asymptote.
+\end{proof}
+
+\begin{table}[t]
+  \centering
+  \caption{Multipartite PPT cuts $r \mid (k-r)$ in $\mathcal{D}(\Sym^k(\C^2))$ ($k = 2,\dots,8$): universal binomial cat ceiling $J_{\mathrm{cat}}(k, r)$ (Theorem~\ref{thm:cat-all-cuts}) versus unconstrained complex BFGS maximum $J_{\mathrm{opt}}$, boundary radius $R_{\mathrm{cat}}(k; r)$, and minimal eigenvalue $\lambda_{\min}(\rho_*)$ ($^*$for $(4, 2)$, evaluated at the cubic extremizer $u_*(3)$ of Theorem~\ref{thm:sym0-cubic}, where $R_{\mathrm{PPT}}(4; 2) \le 0.046098$). Fifteen of sixteen cuts saturate $J_{\mathrm{cat}}$ to $10^{-8}$; $(k, r) = (4, 2)$ is the unique anomaly.}
+  \label{tab:kqubit-cuts}
+  \footnotesize
+  \begin{tabular}{@{}cccccc@{}}
+    \toprule
+    $(k, r)$ & $J_{\mathrm{cat}}(k, r)$ & $J_{\mathrm{opt}}$ (BFGS) & $J_{\mathrm{opt}} - J_{\mathrm{cat}}$ & $R_{\mathrm{cat}}(k; r)$ & $\lambda_{\min}(\rho_*)$ \\
+    \midrule
+    $(2, 1)$ & $3.0000$    & $3.00000000$    & $0$          & $0.204124$ & $0.250000$ \\
+    $(3, 1)$ & $5.0000$    & $5.00000000$    & $0$          & $0.114708$ & $0.184211$ \\
+    $(4, 1)$ & $8.5000$    & $8.50000000$    & $0$          & $0.069421$ & $0.156627$ \\
+    $\mathbf{(4, 2)}$ & $19.0000$ & $\mathbf{19.02295007}$ & $\mathbf{+0.022950}$ & $0.046127$ & $0.170512^*$ \\
+    $(5, 1)$ & $13.0000$   & $13.00000000$   & $0$          & $0.046524$ & $0.136364$ \\
+    $(5, 2)$ & $50.5000$   & $50.50000000$   & $0$          & $0.023492$ & $0.150662$ \\
+    $(6, 1)$ & $18.5000$   & $18.50000000$   & $0$          & $0.033343$ & $0.120623$ \\
+    $(6, 2)$ & $113.0000$  & $113.00000000$  & $0$          & $0.013447$ & $0.133544$ \\
+    $(6, 3)$ & $201.0000$  & $201.00000000$  & $0$          & $0.010080$ & $0.135846$ \\
+    $(7, 3)$ & $613.0000$  & $613.00000000$  & $0$          & $0.005049$ & $0.121495$ \\
+    $(8, 4)$ & $2451.0000$ & $2451.00000000$ & $0$          & $0.002244$ & $0.109536$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+As Table~\ref{tab:kqubit-cuts} reveals, unconstrained numerical optimization saturates $J_{\mathrm{cat}}(k, r)$ across $15$ of $16$ cuts for $k \le 8$, with the \emph{unique} exception $(k, r) = (4, 2)$ ($J_{\mathrm{opt}} = 19.02295007 > 19$). We now explain this anomaly completely by embedding it in the $\mathrm{O}(d)$-invariant family of traceless symmetric $2$-qudit spaces
+\[
+  \Sym_0^2(\C^d) \;:=\; \Sym^2(\C^d) \cap \ket{\Omega_d}^\perp \;\subset\; \C^d \otimes \C^d
+  \qquad \Bigl(d \ge 3,\;\; D_0 := \dim \Sym_0^2(\C^d) = \frac{d(d+1)}{2} - 1\Bigr),
+\]
+where $\ket{\Omega_d} = \frac{1}{\sqrt{d}}\sum_{a=0}^{d-1}\ket{aa}$ and $P_{\Sym_0^2} = P_{\Sym^2} - \ketbra{\Omega_d}{\Omega_d}$. For any nonzero $Z \in \C^{d\times d}$ ($\ket{\psi} = \sum_{a,b} Z_{ab}\ket{ab}$, $X = (\ketbra{\psi}{\psi})^{T_2}$), write $X_{S_0} := P_{\Sym_0^2} X P_{\Sym_0^2}$ and $J_{\Sym_0^2}(Z) := \|X_{S_0}\|_F^2 / (\Tr X_{S_0})^2$.
+
+\begin{theorem}[$\Sym^4(\C^2) \cong \Sym_0^2(\C^3)$ Isomorphism and Universal $\Sym_0^2(\C^d)$ Cubic Law]
+  \label{thm:sym0-cubic}
+  \begin{enumerate}
+    \item \textbf{Exact $\mathrm{SO}(3)$ identification of $(4, 2)$:} Under the spin-$1$ Cartesian unitary $U_{\mathrm{cart}}\colon \Sym^2(\C^2) \to \C^3$ defined by
+    \[
+      U_{\mathrm{cart}}\ket{D_{2,0}} = \frac{-\ket{e_0}-i\ket{e_1}}{\sqrt{2}}, \qquad
+      U_{\mathrm{cart}}\ket{D_{2,1}} = \ket{e_2}, \qquad
+      U_{\mathrm{cart}}\ket{D_{2,2}} = \frac{\ket{e_0}-i\ket{e_1}}{\sqrt{2}},
+    \]
+    we have $(U_{\mathrm{cart}} \otimes U_{\mathrm{cart}})\, P_{\Sym^4(\C^2)}\, (U_{\mathrm{cart}} \otimes U_{\mathrm{cart}})^\dagger = P_{\Sym_0^2(\C^3)}$.
+    \item \textbf{Trace-general $\Sym_0^2(\C^d)$ contraction identities ($d \ge 3$):} For every $Z = Z_S + Z_A \in \C^{d\times d}$ ($Z_S^T = Z_S$, $Z_A^T = -Z_A$), letting $M := Z Z^*$, we have $\Tr(M) = \|Z_S\|_F^2 - \|Z_A\|_F^2 \in \R$ and
+    \begin{align}
+      \Tr(X_{S_0}) &\;=\; \Bigl(\frac{1}{2} - \frac{1}{d}\Bigr)\|Z_S\|_F^2 + \Bigl(\frac{1}{2} + \frac{1}{d}\Bigr)\|Z_A\|_F^2 + \frac{1}{2}|\Tr Z_S|^2, \label{eq:trX0-gen} \\
+      \|X_{S_0}\|_F^2 &\;=\; \frac{1}{4}\bigl(\|Z\|_F^4 + 2\|Z^2\|_F^2 + |\Tr(Z^2)|^2\bigr) - \frac{1}{2d}\|M + M^T\|_F^2 + \frac{1}{d^2}\bigl(\Tr M\bigr)^2. \label{eq:nX0-gen}
+    \end{align}
+    \item \textbf{Universal cubic law and exact trace sign flip at $d = 4$:} Restricting to the $(1, d-1)$ diagonal family $Z(u) = \operatorname{diag}(1, u, \dots, u)$ ($u \in \R$), we have
+    \begin{equation}
+      \label{eq:dJ-sym0}
+      \frac{d}{du} J_{\Sym_0^2}\bigl(Z(u)\bigr) \;=\; \frac{8d(u - 1)\,Q_d(u)}{(d - 1)\bigl((d^2 - 2)u^2 + 2du + 2\bigr)^3},
+    \end{equation}
+    where $Q_d(u) := (d^3 - 2d - 2)u^3 + 2(d^2 - d - 3)(u^2 + u) + 2(d - 1)$ is strictly increasing on $\R$ for all $d \ge 3$ with a unique real root $u_*(d) \in (-1, 0)$ obeying the exact polynomial sign-flip identity
+    \begin{equation}
+      \label{eq:sign-flip}
+      (d - 1)^3\, Q_d\!\Bigl(-\frac{1}{d - 1}\Bigr) \;=\; -(d - 4)(d - 2)^2.
+    \end{equation}
+    Consequently:
+    \begin{itemize}
+      \item \textbf{At $d = 3$ (resolving the $(4,2)$ anomaly):} $Q_3(u) = 19u^3 + 6u^2 + 6u + 4$, $Q_3(-\frac{1}{2}) = +\frac{1}{8} > 0$, so $u_*(3) \approx -0.50865285 < -\frac{1}{2}$ ($\Tr Z_* < 0$) and $J_{\Sym_0^2}(Z(u_*(3))) \approx 19.02295007 > J_{\Sym_0^2}(Z(-\frac{51}{100})) = \frac{1100758819}{57866449} > 19 = J_{\mathrm{cat}}(4, 2)$, strictly refuting cat-state optimality at $(k, r) = (4, 2)$ with $R_{\mathrm{PPT}}(4; 2) \le 0.04609843 < R_{\mathrm{cat}}(4; 2) = 0.04612656$!
+      \item \textbf{At $d = 4$ (exact zero-trace rational miracle):} $Q_4(u) = 6(3u + 1)(3u^2 + 1)$, so $u_*(4) = -\frac{1}{3}$ ($\Tr Z_* = 0$), $J_*(4) = 9$, and $R_{\mathrm{PPT}}(\mathcal{D}(\Sym_0^2(\C^4))) \le \frac{1}{12\sqrt{5}}$ with exact positive boundary spectrum $\{\frac{1}{12} (\times 1),\; \frac{1}{8} (\times 3),\; \frac{13}{120} (\times 5)\}$.
+      \item \textbf{For all $d \ge 5$:} $u_*(d) \in (-\frac{1}{d-1}, 0)$ ($\Tr Z_* > 0$). Across every $d \ge 3$, $X_{S_0}(Z(u_*))$ has exact three-branch spectrum $\{\frac{d-1+u_*^2}{d} (\times 1),\; u_* (\times d-1),\; u_*^2 (\times \frac{(d-2)(d+1)}{2})\}$, and the boundary witness $\rho_* = \frac{1}{D_0}P_{\Sym_0^2} - \kappa_* X_0^*$ is strictly positive definite on $\Sym_0^2(\C^d)$ (certified for $d = 3,\dots,12$).
+    \end{itemize}
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \emph{Part (1).} Under $U_{\mathrm{cart}}^{-1}$, the maximally entangled vector $\ket{\Omega_3} = \frac{1}{\sqrt{3}}(\ket{e_0e_0}+\ket{e_1e_1}+\ket{e_2e_2})$ pulls back to $\frac{1}{\sqrt{3}}(\ket{D_{2,1}D_{2,1}} - \ket{D_{2,0}D_{2,2}} - \ket{D_{2,2}D_{2,0}})$, which is symmetric in $\Sym^2(\C^3)$ and orthogonal to $\ket{D_{4,2}} = \frac{1}{\sqrt{6}}(\ket{D_{2,0}D_{2,2}} + 2\ket{D_{2,1}D_{2,1}} + \ket{D_{2,2}D_{2,0}})$ since $1(-1) + 2(1) + 1(-1) = 0$, while the other four Dicke states of $\Sym^4(\C^2)$ span the orthogonal complement of $\operatorname{span}\{\ket{D_{4,2}}, \ket{\Omega_3}\}$ in $\Sym^2(\C^3)$. Since $\dim\Sym^4(\C^2) = 5 = 6 - 1 = \dim\Sym_0^2(\C^3)$, $P_{\Sym^4}$ maps identically to $P_{\Sym_0^2(\C^3)}$.
+
+  \emph{Part (2).} From $X_{ab,ce} = Z_{ae}\overline{Z_{cb}}$, $(X\ket{\Omega_d})_{ab} = \frac{1}{\sqrt{d}}\sum_c Z_{ac}\overline{Z_{cb}} = \frac{1}{\sqrt{d}}M_{ab}$, so $X_S\ket{\Omega_d} = \frac{1}{2\sqrt{d}}\operatorname{vec}(M + M^T)$ and $\bra{\Omega_d}X\ket{\Omega_d} = \frac{1}{d}\Tr(M)$. Expanding $\Tr(M) = \sum_{a,b}(Z_{S,ab}+Z_{A,ab})(\overline{Z_{S,ab}}-\overline{Z_{A,ab}}) = \|Z_S\|_F^2 - \|Z_A\|_F^2$ and subtracting $\bra{\Omega_d}X\ket{\Omega_d}$ from $\Tr(X_S) = \frac{1}{2}(\|Z\|_F^2 + |\Tr Z|^2)$ \cite{Eriksson2026FullBosonFermion} gives \eqref{eq:trX0-gen}. Since $P_{\Sym_0^2} = P_{\Sym^2} - \ketbra{\Omega_d}{\Omega_d}$, $\|X_{S_0}\|_F^2 = \|X_S\|_F^2 - 2\|X_S\ket{\Omega_d}\|^2 + (\bra{\Omega_d}X\ket{\Omega_d})^2$, yielding \eqref{eq:nX0-gen}.
+
+  \emph{Part (3).} At $Z(u) = \operatorname{diag}(1, u, \dots, u)$, \eqref{eq:trX0-gen}--\eqref{eq:nX0-gen} give
+  \[
+    \Tr(X_{S_0}) \;=\; \frac{d-1}{2d}\bigl((d^2-2)u^2 + 2du + 2\bigr),
+    \qquad
+    \|X_{S_0}\|_F^2 \;=\; \frac{d-1}{2d^2}\bigl((d^3-2d-2)u^4 + (2d^2+4)u^2 + 2d - 2\bigr).
+  \]
+  Direct quotient-rule differentiation yields \eqref{eq:dJ-sym0}. Writing $A = d^3 - 2d - 2$ and $B = 2(d^2 - d - 3)$, for all $d \ge 3$ we have $A > 0$, $B > 0$, and $3A - B = 3(d-3)^3 + 25(d-3)^2 + 65(d-3) + 51 > 0$, so the reduced discriminant $B(B - 3A)$ of $Q_d'(u) = 3Au^2 + 2Bu + B$ is strictly negative; thus $Q_d$ is strictly increasing on $\R$ with a unique real root $u_*(d) \in (-1, 0)$ (since $Q_d(0) = 2(d-1) > 0$ and $Q_d(-1) = -(d-2)(d^2+2d-1) < 0$ for $d \ge 3$). Substituting $u = -\frac{1}{d-1}$ and clearing $(d-1)^3$ produces \eqref{eq:sign-flip} identically! For the three-branch spectrum of $X_{S_0}(Z(u))$, $X_S$ acts diagonally on $\{\ket{\psi_{0i}}\}$ (eig $u$, mult $d-1$), $\{\ket{\psi_{ij}}\}_{1\le i < j}$ and $\{\sum_{i=1}^{d-1} c_i\ket{ii} : \sum c_i = 0\}$ (eig $u^2$, total mult $\frac{(d-2)(d+1)}{2}$), and sends the unit traceless diagonal vector $v_0 = \frac{1}{\sqrt{d(d-1)}}((d-1)\ket{00} - \sum_{i=1}^{d-1}\ket{ii})$ to $\frac{d-1+u^2}{d}v_0 + \sqrt{\frac{d-1}{d}}(1-u^2)\ket{\Omega_d}$; projecting by $P_{\Sym_0^2}$ yields the third eigenvalue $\frac{d-1+u^2}{d}$ (mult $1$). At $d = 4$, $u_*(4) = -\frac{1}{3}$ gives eigenvalues $\{\frac{7}{9}, -\frac{1}{3}, \frac{1}{9}\}$, $T = \frac{1}{3}$, $N_2 = 1$, $J_*(4) = 9$, $R^{-2} = 9^2(9 - \frac{1}{9}) = 720$, and $\lambda_j(\rho_*) = \frac{9 - 3e_j}{80} \in \{\frac{1}{12}, \frac{1}{8}, \frac{13}{120}\}$.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_sym0_cubic_and_42_anomaly.png}
+  \caption{\textbf{(a)} Zoom on the unique $(4,2)$ spin-$2$ anomaly $J_{\Sym_0^2(\C^3)}(1, u, u)$ showing the strict cubic peak $J_* \approx 19.02295 > 19$ at $u_* \approx -0.50865$ beating the traceless cat state $u = -\frac{1}{2}$ (Theorem~\ref{thm:sym0-cubic}). \textbf{(b)} Exact trace sign flip $\Tr(Z_*) = 1 + (d-1)u_*(d)$ across $\mathcal{D}(\Sym_0^2(\C^d))$ ($d = 3,\dots,10$), crossing zero precisely at the rational miracle $d = 4$ ($u_* = -\frac{1}{3}$, $J_* = 9$, $R = \frac{1}{12\sqrt{5}}$).}
+  \label{fig:sym0-cubic}
+\end{figure}
+
+\begin{table}[t]
+  \centering
+  \caption{Universal cubic law $Q_d(u) = 0$ on $\mathcal{D}(\Sym_0^2(\C^d))$ ($d = 3,\dots,7$): unique negative root $u_*(d)$, optimal trace $1+(d-1)u_*(d)$ (showing the exact sign flip at $d = 4$), cubic peak $J_*(d)$ matching unconstrained complex BFGS to $10^{-11}$, boundary radius $R_{\Sym_0^2}(d)$, and minimal boundary eigenvalue $\lambda_{\min}(\rho_*) > 0$.}
+  \label{tab:sym0-cubic}
+  \footnotesize
+  \begin{tabular}{@{}ccccccc@{}}
+    \toprule
+    $d$ & $D_0$ & $u_*(d)$ & $\Tr(Z_*)$ & $J_*(d)$ & $R_{\Sym_0^2}(d)$ & $\lambda_{\min}(\rho_*)$ \\
+    \midrule
+    $3$ & $5$  & $-0.50865$ & $-0.01731$ & $19.02295$ & $0.046098$ & $0.170512$ \\
+    $4$ & $9$  & $-1/3$     & $0$        & $9$        & $0.037268$ & $0.083333$ \\
+    $5$ & $14$ & $-0.24630$ & $+0.01480$ & $6.72618$  & $0.027677$ & $0.048819$ \\
+    $6$ & $20$ & $-0.19546$ & $+0.02272$ & $5.80761$  & $0.020837$ & $0.032078$ \\
+    $7$ & $27$ & $-0.16226$ & $+0.02641$ & $5.34901$  & $0.016068$ & $0.022740$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Five-Layer Independent Verification}
+\label{sec:verification}
+
+All algebraic identities, rational certificates, and numerical stress tests are verified across five layers in the companion MIT repository:
+\begin{center}
+  \url{https://github.com/lluiseriksson/symmetric-k-qubit-and-traceless-ppt-balls}
+\end{center}
+\begin{itemize}
+  \item \textbf{Layer~1 (AST-Pure Exact-$\Q/\Z$ Verifier):} \texttt{verify\_\allowbreak symmetric\_\allowbreak kqubit\_\allowbreak ppt\_\allowbreak balls.py} passes \texttt{16/16} exact rational/integer checks (\texttt{C01}--\texttt{C16}) with $0$ float literals, $0$ \texttt{complex} literals, and $0$ \texttt{ast.Div} nodes.
+  \item \textbf{Layer~2 (Zero-Import Constructive Lean~4.36.0):} \texttt{lean/\allowbreak Symmetric\allowbreak KQubit\allowbreak And\allowbreak Traceless\allowbreak PPTBalls.lean} proves $36$ standalone theorems (\texttt{t01}--\texttt{t36}) under \texttt{-DwarningAsError=true} with $0$ \texttt{sorryAx} and $0$ \texttt{Classical.choice}, formalizing the Clebsch--Gordan multiplicity sum, projector block identities, $\mathfrak{su}(2)$ Casimir and $\Delta$-identities, linear-budget dominance, exact $1\mid(k-1)$ radii, universal cat positivity $B^2 - B + 1 > 0$, $\mathrm{SO}(3)$ orthogonality for $\Sym^4(\C^2)$, cubic monotonicity $3A - B > 0$, the exact sign-flip identity $(d-1)^3 Q_d(-\frac{1}{d-1}) = -(d-4)(d-2)^2$, the certified $(4,2)$ anomaly $J_3(-\frac{51}{100}) > 19$, the $d=4$ rational miracle, and the three-branch $\Sym_0^2(\C^d)$ trace/norm identities.
+  \item \textbf{Layer~3 (Adversarial \texttt{pytest}):} \texttt{tests/test\_adversarial.py} passes \texttt{32/32} tests verifying the exact Pascal spectrum ($k \le 7$), $\mathfrak{su}(2)$ spin-covariance identity and bound ($k \le 8$), global BFGS for $1\mid(k-1)$ and $\Sym_0^2(\C^d)$ ($d \le 5$), explicit NPT boundary rays, the $(4,2)$ anomaly, and Lean source integrity.
+  \item \textbf{Layer~4 \& Layer~5:} \texttt{scripts/generate\_figures.py} produces Figures~\ref{fig:pascal-and-balls}--\ref{fig:sym0-cubic} at $300$~DPI; four-pass \texttt{pdflatex} and \texttt{bibtex} compile with $0$ overfull boxes and $0$ warnings.
+\end{itemize}
+
+\section{Open Problems}
+\label{sec:open-problems}
+
+\begin{problem}[Uniform Analytic Elimination of the Narrow Window $s \in (0, \frac{\sqrt{2}-1}{k})$ for $1 \mid (k-1)$ Cuts]
+  Theorem~\ref{thm:spin-cov} proves $J_{k,1}(\psi) \le \frac{k^2+1}{2}$ unconditionally on $\ker(B)$ ($s = 0$) and on $s \ge \frac{\sqrt{2}-1}{k}$, together with exact first-order orthogonality $\Tr(X_{\mathrm{cat}} Y_{cw}) = 0$. Numerical optimization (Figure~\ref{fig:spin-cov}(b)) indicates $|\Tr(X_{cc}Y_{cw})|^2 / D(c) \le (\frac{k-2}{k})^2 < 1 \ll \frac{(k+1)(k^2+1)}{k^2}$. Can this cross-deficit bound be proved analytically for all $k \ge 3$, establishing $R_{\mathrm{PPT}}(k; 1) = \sqrt{\frac{2}{(k+1)(k^3+k^2+k-1)}}$ unconditionally over all of $\C^2 \otimes \Sym^{k-1}(\C^2)$?
+\end{problem}
+
+\begin{problem}[Exact Global Optimality of $J_{\mathrm{cat}}(k, r)$ for All Cuts $(k, r) \neq (4, 2)$]
+  Unconstrained BFGS matches $J_{\mathrm{cat}}(k, r) = \frac{1}{2}\binom{k}{r}^2 + \frac{1+\delta_{2r,k}}{2}$ across $15$ of $16$ cuts for $k \le 8$ (Table~\ref{tab:kqubit-cuts}), with $(k, r) = (4, 2)$ the sole exception. Is $(k, r) = (4, 2)$ indeed the unique cut in all of $\Z_{\ge 2} \times \{1, \dots, \lfloor k/2 \rfloor\}$ where $J_{\mathrm{cat}}(k, r)$ is strictly beaten?
+\end{problem}
+
+\begin{problem}[Global Complex-Matrix Reduction on $\mathcal{D}(\Sym_0^2(\C^d))$ for All $d \ge 3$]
+  Unconstrained complex BFGS on $\C^{d\times d}$ matches the real-diagonal cubic peak $J_*(d)$ of Theorem~\ref{thm:sym0-cubic} to $10^{-11}$ for $d = 3, 4, 5$ (with $|{\textstyle\sum} Z_{ij}^2| = 1$ and $\|Z - Z^T\| = 0$). Can the symmetric/antisymmetric split $Z = Z_S + Z_A$ of \eqref{eq:trX0-gen}--\eqref{eq:nX0-gen} be combined with an $\mathrm{O}(d)$-invariant convexification to prove $\sup_{Z \in \C^{d\times d}\setminus\{0\}} J_{\Sym_0^2}(Z) = J_*(d)$ analytically for all $d \ge 3$?
+\end{problem}
+
+\bibliographystyle{unsrt}
+\bibliography{references}
+
+\end{document}

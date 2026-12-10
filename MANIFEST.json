@@ -1,0 +1,11 @@
+{
+  "checks_passed": 16,
+  "checks_total": 16,
+  "sha256": {
+    "verify_symmetric_kqubit_ppt_balls.py": "928ec86241f30b0e2d7ba789353898219d9cdba17e5c3128a163bb2b43de9ecd",
+    "lean/SymmetricKQubitAndTracelessPPTBalls.lean": "8075e85cfe97d6b18f48646f39af77116d2f8fbfd6520bf449a3c35c4f2500b8",
+    "tests/test_adversarial.py": "68afe772510f8f8681271a690e9184084ec4d79d62e6237d1625e1d4b6648526",
+    "scripts/generate_figures.py": "bcedafc698c57dd090e758acc0d9b1df427c93d0712b3200ea9e7b832d2720e6",
+    "paper/main.tex": "e14a604fca786b6fdbb378196d6c58d8dc51ca5ef711ec149802552df6cf32fa"
+  }
+}
