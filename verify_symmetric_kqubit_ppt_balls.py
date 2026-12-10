@@ -236,7 +236,8 @@ def check_c05_spin_covariance_bound_components() -> tuple[bool, str]:
             #   k=5: only 1 interior edge (m=-3/2 <-> +1/2? No, m=-3/2..+3/2: (-3/2,+1/2) & (-1/2,+3/2) disjoint => 1 edge/row, r^2 = 3/4 => b^2 = 3/4,
             #        and (3 - sqrt(3/4))^2 = ... check 1/sqrt(3) + sqrt(3/4)/sqrt(12) = 1/sqrt(3) + 1/4 < sqrt(3)/2:
             #        sqrt(3)/2 - 1/sqrt(3) = 1/(2 sqrt(3)) > 1/4 <==> 4 > 2 sqrt(3) <==> 16 > 12 TRUE!!
-            #   k=6: at most 1 edge per interior row except m=0 (2 edges: (-2,0) and (0,2), each r^2 = 1/3 => b = 2/sqrt(3),
+            #   k=6: even 3-node chain {-2, 0, 2} has both edges r^2 = 2/3 => exact norm sqrt(2/3 + 2/3) = 2/sqrt(3);
+            #        odd 2-node chain {-1, 1} has single edge r^2 = 9/16 (r = 3/4 < 2/sqrt(3)); so b_6 = 2/sqrt(3),
             #        1/sqrt(4) + (2/sqrt(3))/sqrt(12) = 1/2 + 1/3 = 5/6 < sqrt(3)/2 <==> 25/36 < 3/4 = 27/36 TRUE!!
             #   k>=7: check exact rational Gershgorin bound!
             max_r2 = F(0)

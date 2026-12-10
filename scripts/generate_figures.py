@@ -69,14 +69,14 @@ def make_fig1() -> None:
         if k_ == 4:
             Jm = 19.02295006543
         R_mid.append(1.0 / (DK * math.sqrt(Jm - 1.0 / DK)))
-        R_asymp.append(math.sqrt(math.pi / (2.0 * k_)) * (2.0 ** (-k_)))
+        R_asymp.append(math.sqrt(math.pi / k_) * (2.0 ** (-k_)))
 
     ax2.semilogy(ks, R_1k, "o-", color="#2166ac", ms=6.0, lw=2.0,
-                 label=r"Exact $1\mid(k-1)$ ball $R_{\mathrm{PPT}}(k; 1)$ ($\sim \sqrt{2}\,k^{-2}$)")
+                 label=r"Cat / minimal-eigenspace radius $R_{\mathrm{cat}}(k; 1)$ ($\sim \sqrt{2}\,k^{-2}$)")
     ax2.semilogy(ks, R_mid, "s-", color="#b2182b", ms=5.8, lw=2.0,
                  label=r"Central cut $\lfloor k/2\rfloor\mid\lceil k/2\rceil$ (cat / $(4,2)$ cubic)")
     ax2.semilogy(ks, R_asymp, ":", color="#444444", lw=1.4,
-                 label=r"Stirling asymptotic $\sqrt{\pi/(2k)}\,2^{-k}$")
+                 label=r"Stirling asymptotic $\sqrt{\pi/k}\,2^{-k}$")
 
     ax2.annotate(r"Unique $(4,2)$ cubic anomaly" + "\n" + r"$J_* \approx 19.0230 > 19$",
                  xy=(4, R_mid[2]), xytext=(5.2, 0.085), fontsize=7.9,

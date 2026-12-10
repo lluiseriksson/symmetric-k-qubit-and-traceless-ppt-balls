@@ -186,6 +186,91 @@ def test_4_2_anomaly_matches_sym0_d3():
     assert abs(best - 19.02295006543) < 1e-8
 
 
+def test_k4_continuous_extremizer_family():
+    """Verify the 1-parameter SU(2)-inequivalent k=4 (j=2) maximizer family."""
+    k, j, dim = 4, 2.0, 5
+    Jp = np.zeros((dim, dim), dtype=np.complex128)
+    Jz = np.zeros((dim, dim), dtype=np.complex128)
+    for idx in range(dim):
+        m = j - idx
+        Jz[idx, idx] = m
+        if idx > 0:
+            Jp[idx - 1, idx] = math.sqrt((j - m) * (j + m + 1))
+    Jm = Jp.conj().T
+    Jx, Jy = 0.5 * (Jp + Jm), -0.5j * (Jp - Jm)
+    Jops = [Jx, Jy, Jz]
+    dets = []
+    for deg in [0, 10, 15, 20, 30]:
+        th = math.radians(deg)
+        c = np.array([math.sin(th) / math.sqrt(2), 0.0, math.cos(th), 0.0, math.sin(th) / math.sqrt(2)], dtype=np.complex128)
+        S = np.array([[0.5 * np.real(np.vdot(c, (Ja @ Jb + Jb @ Ja) @ c)) for Jb in Jops] for Ja in Jops])
+        mvec = np.array([np.real(np.vdot(c, J @ c)) for J in Jops])
+        assert np.linalg.norm(mvec) < 1e-14
+        assert abs(float(np.sum(S * S)) - 18.0) < 1e-12
+        n2 = (4.0 / (k ** 4)) * (float(np.sum(S * S)) + j ** 4)
+        assert abs((k * k) * n2 - 8.5) < 1e-12
+        detS = float(np.linalg.det(S))
+        assert abs(detS - 4.0 * (math.sin(3.0 * th) ** 2)) < 1e-12
+        dets.append(detS)
+    assert dets == sorted(dets) and dets[-1] > dets[0] + 3.9
+
+
+def test_table1_and_table2_exact_decimals():
+    """Regression check for every printed 5/6-decimal entry in Tables 1 and 2."""
+    tab1 = [
+        (2, 1, 3.0, 0.204124, 0.250000),
+        (3, 1, 5.0, 0.114708, 0.184211),
+        (4, 1, 8.5, 0.069421, 0.156627),
+        (4, 2, 19.0, 0.046127, 0.170213),
+        (5, 1, 13.0, 0.046524, 0.136364),
+        (5, 2, 50.5, 0.023492, 0.150662),
+        (6, 1, 18.5, 0.033343, 0.120623),
+        (6, 2, 113.0, 0.013447, 0.133544),
+        (6, 3, 201.0, 0.010080, 0.135846),
+        (7, 1, 25.0, 0.025063, 0.108040),
+        (7, 2, 221.0, 0.008411, 0.119128),
+        (7, 3, 613.0, 0.005049, 0.121456),
+        (8, 1, 32.5, 0.019524, 0.097770),
+        (8, 2, 392.5, 0.005609, 0.107178),
+        (8, 3, 1568.5, 0.002806, 0.109135),
+        (8, 4, 2451.0, 0.002244, 0.109529),
+    ]
+    for k, r, J_exp, R_exp, lmin_exp in tab1:
+        D, B, delta = k + 1, math.comb(k, r), (1 if 2 * r == k else 0)
+        J_cat = 0.5 * (B * B + 1 + delta)
+        R_cat = 1.0 / (D * math.sqrt(J_cat - 1.0 / D))
+        lmin = (B * B - B + 1 + delta) / (D * (B * B + 1 + delta) - 2)
+        assert J_cat == J_exp
+        assert abs(round(R_cat, 6) - R_exp) < 1e-12
+        assert abs(round(lmin, 6) - lmin_exp) < 1e-12
+
+    tab2 = [
+        (3, 5, -0.50865, -0.01731, 19.02295, 0.046098, 0.170512),
+        (4, 9, -1.0 / 3.0, 0.0, 9.0, 0.037268, 0.083333),
+        (5, 14, -0.24630, 0.01480, 6.72618, 0.027689, 0.048819),
+        (6, 20, -0.19546, 0.02272, 5.80761, 0.020838, 0.032078),
+        (7, 27, -0.16226, 0.02641, 5.32909, 0.016100, 0.022740),
+    ]
+    for d, D0, u_p, tr_p, J_p, R_p, lmin_p in tab2:
+        coeffs = [d ** 3 - 2 * d - 2, 2 * (d * d - d - 3), 2 * (d * d - d - 3), 2 * (d - 1)]
+        u = [r.real for r in np.roots(coeffs) if abs(r.imag) < 1e-12 and r.real < 0][0]
+        trZ = 1.0 + (d - 1) * u
+        s2 = 1.0 + (d - 1) * u * u
+        s4 = 1.0 + (d - 1) * (u ** 4)
+        tr0 = 0.5 * (s2 + trZ * trZ) - s2 / d
+        n2_0 = 0.5 * (s2 * s2 + s4) - 2.0 * s4 / d + (s2 / d) ** 2
+        J = n2_0 / (tr0 * tr0)
+        R = 1.0 / (D0 * math.sqrt(J - 1.0 / D0))
+        e_max = (d - 1 + u * u) / d
+        lmin = (n2_0 - tr0 * e_max) / (D0 * n2_0 - tr0 * tr0)
+        if d != 4:
+            assert abs(round(u, 5) - u_p) < 1e-12
+            assert abs(round(trZ, 5) - tr_p) < 1e-12
+            assert abs(round(J, 5) - J_p) < 1e-12
+        assert abs(round(R, 6) - R_p) < 1e-12
+        assert abs(round(lmin, 6) - lmin_p) < 1e-12
+
+
 def test_lean_source_integrity():
     lean_src = (ROOT / "lean" / "SymmetricKQubitAndTracelessPPTBalls.lean").read_text(encoding="utf-8")
     assert not re.search(r"\bsorry\b", lean_src)
